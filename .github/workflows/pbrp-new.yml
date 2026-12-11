@@ -67,6 +67,10 @@ jobs:
       with:
         swap-size-gb: 24
         
+    - name: Fix CRLF line endings in repo
+      run: |
+        find . -maxdepth 4 -type f \( -name "*.mk" -o -name "*.sh" -o -name "*.bp" \) -exec sed -i 's/\r$//' {} +
+        
     - name: Build PitchBlack Recovery
       uses: mlm-games/pitchblack-pbrp-builder-action@main
       id: build
