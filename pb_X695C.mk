@@ -1,0 +1,22 @@
+#
+# Copyright (C) 2026 The Android Open Source Project
+# Copyright (C) 2026 SebaUbuntu's TWRP device tree generator
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# Inherit from Infinix-X695C device
+$(call inherit-product, device/infinix/X695C/device.mk)
+
+# Inherit some common PBRP stuff.
+$(call inherit-product, vendor/pb/config/common.mk)
+
+# Device identifier. This must come after all inclusions
+BOARD_VENDOR := infinix
+PRODUCT_NAME := pb_X695C
+PRODUCT_DEVICE := X695C
+PRODUCT_BRAND := Infinix
+PRODUCT_MODEL := Infinix X695C-GL
+PRODUCT_MANUFACTURER := INFINIX MOBILITY LIMITED
+TARGET_VENDOR := infinix
+
+PRODUCT_GMS_CLIENTID_BASE := android-transsion

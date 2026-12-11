@@ -5,12 +5,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-COMMON_PATH := device/transsion/mt6785-common
+DEVICE_PATH := device/infinix/X695C
 
-TARGET_RECOVERY_DEVICE_DIRS := \
-      $(COMMON_PATH) \
-      $(DEVICE_PATH)
-      
 # Architecture
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
@@ -49,8 +45,8 @@ BOARD_KERNEL_TAGS_OFFSET := 0x0bc08000
 BOARD_DTB_OFFSET := 0x0bc08000
 
 # Prebuilt kernel 4.14.186-g3f7f4bc83b0d-dirty
-BOARD_KERNEL_IMAGE_NAME := kernel
-TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+BOARD_KERNEL_IMAGE_NAME := Image
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb
 TARGET_FORCE_PREBUILT_KERNEL := true
 
@@ -113,8 +109,8 @@ TARGET_VIRTUAL_AB_OTA := true
 BOARD_VNDK_VERSION := current
 
 # Prop Properties
-TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
-TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
+TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
+TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Recovery
 RECOVERY_SDCARD_ON_DATA := true
@@ -123,7 +119,7 @@ BOARD_HAS_LARGE_FILESYSTEM := true
 BOARD_HAS_NO_SELECT_BUTTON := true
 BOARD_USES_RECOVERY_AS_BOOT := true
 TARGET_NO_RECOVERY := true
-TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/recovery/root/system/etc/recovery.fstab
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery/root/system/etc/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 
 # Crypto
@@ -162,6 +158,7 @@ TW_NO_SCREEN_BLANK := true
 TW_NO_USB_STORAGE := true
 TW_NO_FASTBOOT_BOOT := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
+TW_DEVICE_VERSION := Infinix-X695C | excaliburXD
 TW_USE_TOOLBOX := true
 TW_HAS_MOUSE_CURSOR := true
 TW_USE_NEW_MTP := true
@@ -183,7 +180,10 @@ TW_CUSTOM_CPU_POS := "245"
 TW_CUSTOM_CLOCK_POS := "70"
 TW_CUSTOM_BATTERY_POS := "790"
 
-# For building with minimal manifest & Build Hacks
-ALLOW_MISSING_DEPENDENCIES := true
-BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+# Init
+TARGET_INIT_VENDOR_LIB := libinit_Infinix-X695C
+TARGET_RECOVERY_DEVICE_MODULES := libinit_Infinix-X695C
+
+# PB Config
+PB_OFFICIAL := true
+PB_DISABLE_DEFAULT_DM_VERITY := true

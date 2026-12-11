@@ -1,1 +1,1 @@
-# Common custom recovery device tree for Transsion mt6785 devices
+# PitchBlackRecoveryProject Infinix-X695C (Infinix Note 10 Pro)

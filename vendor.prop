@@ -8,3 +8,4 @@ ro.vendor.mtk_emmc_support=1
 vendor.usb.use_ffs_mtp=1
 persist.vendor.mtk.pl_lnk=1
 init.userspace_reboot.is_supported=true
+#
