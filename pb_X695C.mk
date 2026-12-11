@@ -11,12 +11,15 @@ $(call inherit-product, device/infinix/X695C/device.mk)
 $(call inherit-product, vendor/pb/config/common.mk)
 
 # Device identifier. This must come after all inclusions
-BOARD_VENDOR := infinix
-PRODUCT_NAME := pb_X695C
 PRODUCT_DEVICE := X695C
+PRODUCT_NAME := pb_X695C
 PRODUCT_BRAND := Infinix
-PRODUCT_MODEL := Infinix X695C-GL
-PRODUCT_MANUFACTURER := INFINIX MOBILITY LIMITED
-TARGET_VENDOR := infinix
+PRODUCT_MODEL := Infinix X695C
+PRODUCT_MANUFACTURER := infinix
 
-PRODUCT_GMS_CLIENTID_BASE := android-transsion
+PRODUCT_GMS_CLIENTID_BASE := android-infinix
+
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    PRIVATE_BUILD_DESC="vnd_x695_h854-user 11 RP1A.200720.011 156472 release-keys"
+
+BUILD_FINGERPRINT := Infinix/X695C-GL/Infinix-X695C:11/RP1A.200720.011/221114V356:user/release-keys
