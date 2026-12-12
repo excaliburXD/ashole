@@ -187,17 +187,9 @@ jobs:
         test -d "$openaes_dir" || { echo "::error::openaes directory not found: $openaes_dir"; exit 1; }
 
         if [ -f "$openaes_dir/Android.bp" ]; then
-            python3 -c '
-from pathlib import Path
-p = Path("'"$openaes_dir/Android.bp"'")
-txt = p.read_text()
-if "-std=gnu17" not in txt:
-    if "cflags: [" in txt:
-        txt = txt.replace("cflags: [", "cflags: [\n        \"-std=gnu17\",", 1)
-    else:
-        txt += "\ncc_library_shared {\n    name: \"libopenaes\",\n    cflags: [\"-std=gnu17\"],\n}\n"
-    p.write_text(txt)
-'
+            if ! grep -q -- '-std=gnu17' "$openaes_dir/Android.bp"; then
+                sed -i 's/cflags: \[/cflags: [\n        "-std=gnu17",/' "$openaes_dir/Android.bp"
+            fi
         elif [ -f "$openaes_dir/Android.mk" ]; then
             if ! grep -q -- '-std=gnu17' "$openaes_dir/Android.mk"; then
                 printf '\nLOCAL_CFLAGS += -std=gnu17\n' >> "$openaes_dir/Android.mk"
