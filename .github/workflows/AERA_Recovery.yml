@@ -64,7 +64,7 @@ on:
 jobs:
   build:
     name: Build AERA by ${{ github.actor }}
-    runs-on: namespace-profile-speed 
+    runs-on: ubuntu-24.04
     if: github.event.repository.owner.id == github.event.sender.id
     timeout-minutes: 360
     env:
