@@ -18,7 +18,7 @@ TARGET_CPU_VARIANT_RUNTIME := cortex-a55
 # 64-bit recovery only: device recovery/vendor payload is arm64.
 # Omitting the secondary 32-bit target reduces unnecessary recovery build payload.
 
-TARGET_USES_64_BIT_BINDER := true
+# TARGET_USES_64_BIT_BINDER := true
 ENABLE_CPUSETS := true
 ENABLE_SCHEDBOOST := true
 
@@ -96,7 +96,7 @@ TARGET_COPY_OUT_VENDOR := vendor
 TARGET_COPY_OUT_PRODUCT := product
 
 # System As Root
-BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+# BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
 BOARD_SUPPRESS_SECURE_ERASE := true
 
 # Platform
