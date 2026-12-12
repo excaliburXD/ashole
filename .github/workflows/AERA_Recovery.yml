@@ -180,6 +180,33 @@ jobs:
         echo "CTS platform entries added: PLATFORM_VERSION=$platform_version, PLATFORM_VERSION_LAST_STABLE=$stable_version"
         tail -n 5 platform_versions.txt platform_releases.txt
 
+    - name: Fix openaes K&R C build under C23
+      run: |
+        set -euo pipefail
+        openaes_dir="${{ env.AERA_ROOT }}/bootable/recovery/openaes"
+        test -d "$openaes_dir" || { echo "::error::openaes directory not found: $openaes_dir"; exit 1; }
+
+        if [ -f "$openaes_dir/Android.bp" ]; then
+            python3 -c '
+from pathlib import Path
+p = Path("'"$openaes_dir/Android.bp"'")
+txt = p.read_text()
+if "-std=gnu17" not in txt:
+    if "cflags: [" in txt:
+        txt = txt.replace("cflags: [", "cflags: [\n        \"-std=gnu17\",", 1)
+    else:
+        txt += "\ncc_library_shared {\n    name: \"libopenaes\",\n    cflags: [\"-std=gnu17\"],\n}\n"
+    p.write_text(txt)
+'
+        elif [ -f "$openaes_dir/Android.mk" ]; then
+            if ! grep -q -- '-std=gnu17' "$openaes_dir/Android.mk"; then
+                printf '\nLOCAL_CFLAGS += -std=gnu17\n' >> "$openaes_dir/Android.mk"
+            fi
+        else
+            echo "::error::Neither Android.bp nor Android.mk found in $openaes_dir"
+            exit 1
+        fi
+
     - name: Building Image
       run: |
         cd android-recovery
@@ -247,3 +274,4 @@ jobs:
         python3 ldcheck -p system/lib64:vendor/lib64:system/lib:vendor/lib -d ${{ inputs.LDCHECKPATH }}
         echo "Done checking missing dependencies. Review, and reconfigure your tree."
       continue-on-error: true
+      
