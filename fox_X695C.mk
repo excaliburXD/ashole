@@ -13,12 +13,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/gsi_keys.mk)
 # Inherit from Infinix-X695C device
 $(call inherit-product, device/infinix/X695C/device.mk)
 
-# Inherit some common TWRP stuff.
-$(call inherit-product, vendor/twrp/config/common.mk)
+# Inherit some common OFRP stuff.
+$(call inherit-product, vendor/fox/config/common.mk)
 
 # Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := X695C
-PRODUCT_NAME := twrp_X695C
+PRODUCT_NAME := fox_X695C
 PRODUCT_BRAND := Infinix
 PRODUCT_MODEL := Infinix X695C
 PRODUCT_MANUFACTURER := infinix
