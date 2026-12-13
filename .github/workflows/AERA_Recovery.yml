@@ -186,18 +186,41 @@ jobs:
         openaes_dir="${{ env.AERA_ROOT }}/bootable/recovery/openaes"
         test -d "$openaes_dir" || { echo "::error::openaes directory not found: $openaes_dir"; exit 1; }
 
-        if [ -f "$openaes_dir/Android.bp" ]; then
-            if ! grep -q -- '-std=gnu17' "$openaes_dir/Android.bp"; then
-                sed -i 's/cflags: \[/cflags: [\n        "-std=gnu17",/' "$openaes_dir/Android.bp"
-            fi
-        elif [ -f "$openaes_dir/Android.mk" ]; then
-            if ! grep -q -- '-std=gnu17' "$openaes_dir/Android.mk"; then
-                printf '\nLOCAL_CFLAGS += -std=gnu17\n' >> "$openaes_dir/Android.mk"
-            fi
-        else
-            echo "::error::Neither Android.bp nor Android.mk found in $openaes_dir"
-            exit 1
-        fi
+        python3 - <<'PY'
+        from pathlib import Path
+        import re
+
+        base = Path("${{ env.AERA_ROOT }}/bootable/recovery/openaes")
+        rand_h = base / "src/isaac/rand.h"
+        rand_c = base / "src/isaac/rand.c"
+
+        h_txt = rand_h.read_text()
+        h_txt = re.sub(
+        r"void\s+randinit\s*\(\s*/\*_\s*randctx\s*\*r,\s*word\s+flag\s*_\*/\s*\)\s*;",
+        "void randinit(randctx *r, word flag);",
+        h_txt,
+        )
+        h_txt = re.sub(
+        r"void\s+isaac\s*\(\s*/\*_\s*randctx\s*\*r\s*_\*/\s*\)\s*;",
+        "void isaac(randctx *r);",
+        h_txt,
+        )
+        rand_h.write_text(h_txt)
+
+        c_txt = rand_c.read_text()
+        c_txt = re.sub(
+        r"void\s+isaac\s*\(\s*ctx\s*\)\s*\n\s*randctx\s*\*ctx\s*;\s*\n\{",
+        "void isaac(randctx *ctx)\n{",
+        c_txt,
+        )
+        c_txt = re.sub(
+        r"void\s+randinit\s*\(\s*ctx,\s*flag\s*\)\s*\n\s*randctx\s*\*ctx\s*;\s*\n\s*word\s+flag\s*;\s*\n\{",
+        "void randinit(randctx *ctx, word flag)\n{",
+        c_txt,
+        )
+        rand_c.write_text(c_txt)
+        print("Patched rand.h and rand.c successfully")
+        PY
 
     - name: Building Image
       run: |
