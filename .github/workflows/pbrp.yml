@@ -95,21 +95,32 @@ jobs:
         chmod a+x ~/bin/repo
         sudo ln -sf ~/bin/repo /usr/bin/repo
 
-    - name: Initialize Repo
+    - name: Initialize Repo & Sync with fbe-patches
       run: |
-        mkdir android-recovery
+        mkdir -p android-recovery
         pushd android-recovery
         git config --global user.name "${{ github.actor }}"
         git config --global user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
-        repo init --depth=1 -u https://github.com/mlm-games/manifest_pb.git -b ${{ inputs.MANIFEST_BRANCH }}
+
+        repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b "${{ inputs.MANIFEST_BRANCH }}"
+
+        mkdir -p .repo/local_manifests
+        cat <<'EOF' > .repo/local_manifests/fbe-patches.xml
+        <?xml version="1.0" encoding="UTF-8"?>
+        <manifest>
+          <remove-project name="PitchBlackRecoveryProject/android_bootable_recovery" />
+          <project path="bootable/recovery"
+                   name="PitchBlackRecoveryProject/android_bootable_recovery"
+                   remote="github"
+                   revision="fbe-patches" />
+        </manifest>
+        EOF
+
+        repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+        ls -la .repo/local_manifests
+        git -C bootable/recovery rev-parse --abbrev-ref HEAD
         popd
 
-    - name: Repo Sync
-      run: |
-        pushd android-recovery
-        repo sync -j$(nproc --all) --force-sync
-        popd
-      
     - name: Clone Device Tree
       run: |
         pushd android-recovery
@@ -132,7 +143,7 @@ jobs:
             exit 1
         fi
         popd
-      
+
     - name: Installing Python 2.7 for legacy builds
       if: env.CHECK_LEGACY_BRANCH == 'true'
       uses: actions/setup-python@v5
@@ -214,4 +225,3 @@ jobs:
         python3 ldcheck -p system/lib64:vendor/lib64:system/lib:vendor/lib -d "${{ inputs.LDCHECKPATH }}"
         echo "Done checking missing dependencies. Review, and reconfigure your tree."
       continue-on-error: true
-      
