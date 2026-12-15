@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <remove-project name="PitchBlackRecoveryProject/android_bootable_recovery" />
+  <remove-project path="bootable/recovery" />
   <project path="bootable/recovery"
            name="PitchBlackRecoveryProject/android_bootable_recovery"
            remote="github"
